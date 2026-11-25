@@ -1,0 +1,26 @@
+(defun _prefix-m-load (h / ent ed txt)
+  (setq ent (handent h))
+  (if ent
+    (progn
+      (setq ed (entget ent))
+      (setq txt (cdr (assoc 1 ed)))
+      (if (and txt (= (substr txt 1 1) "~"))
+        (progn
+          (entmod (subst (cons 1 (strcat "m" txt)) (assoc 1 ed) ed))
+          (entupd ent)
+        )
+      )
+    )
+  )
+)
+
+(defun c:PREFIX_M_LOADS ( / )
+  (_prefix-m-load "FA2")  ; ~36203/202 (trung ~36203/80 ben Trai)
+  (_prefix-m-load "FFB")  ; ~36206/213 (trung ~36206/120 ben Trai)
+  (_prefix-m-load "10AA") ; ~37203/244 (MT.QuynhLuu da co tai 110kV ben Trai)
+  (_prefix-m-load "1487") ; ~37204/264 (NamCam da co tai 110kV ben Trai)
+  (_prefix-m-load "10B7") ; ~37215/132 (QuyHop da co tai 110kV ben Trai)
+  (princ "\nPREFIX_M_LOADS DONE\n")
+  (princ)
+)
+(c:PREFIX_M_LOADS)

@@ -1,0 +1,6 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+__pycache__/
+
+# Files > 100MB (auto-scanned: none detected)

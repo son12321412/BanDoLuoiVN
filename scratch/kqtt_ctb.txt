@@ -1,0 +1,11 @@
+PrinterStyleSheetPath=C:\Users\haunt\AppData\Roaming\Autodesk\AutoCAD 2027\R26.0\enu\plotters\Plot Styles
+CTB=acad.ctb
+CTB=DWF Virtual Pens.ctb
+CTB=Fill Patterns.ctb
+CTB=gcad.ctb
+CTB=Grayscale.ctb
+CTB=monochrome.ctb
+CTB=Screening 100%.ctb
+CTB=Screening 25%.ctb
+CTB=Screening 50%.ctb
+CTB=Screening 75%.ctb

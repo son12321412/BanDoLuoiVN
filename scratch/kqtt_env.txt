@@ -1,0 +1,3 @@
+gcad.ctb=NIL
+DBMOD=5
+PSTYLEMODE=1

@@ -1,0 +1,33 @@
+(defun _set-txt (h newtxt / ent ed)
+  (setq ent (handent h))
+  (if ent
+    (progn
+      (setq ed (entget ent))
+      (entmod (subst (cons 1 newtxt) (assoc 1 ed) ed))
+      (entupd ent)
+    )
+  )
+)
+
+(defun c:CLASSIFY_GEN_BUSNAMES ( / )
+  ;; Ben Trai (Nghe An)
+  (_set-txt "3E3"  "@36501/500/ND.NghiSon5")
+  (_set-txt "427"  "@37127/110/MT.KheGo")
+  (_set-txt "3FC"  "@37214/220/MT.VucMau")
+
+  ;; Ben Phai (Bac Trung Bo)
+  (_set-txt "1774" "@36213/220/TD.TrungSon")
+  (_set-txt "17CC" "m@37502/500/LNG.QuynhLap")
+  (_set-txt "1357" "@39203/220/DG.BT1")
+  (_set-txt "11BC" "@39206/220/DG.ThanhSon")
+  (_set-txt "12EE" "@40216/220/DG.Amacao")
+  (_set-txt "F60"  "@40218/220/DG.TanThanh")
+  (_set-txt "F68"  "@40219/220/DG.BaTang1")
+  (_set-txt "1328" "@40222/220/DG.DT2")
+  (_set-txt "1338" "@40224/220/DG.HungBac")
+  (_set-txt "166A" "@40209/220/ND.TBKHH")
+
+  (princ "\nCLASSIFY_GEN_BUSNAMES DONE\n")
+  (princ)
+)
+(c:CLASSIFY_GEN_BUSNAMES)

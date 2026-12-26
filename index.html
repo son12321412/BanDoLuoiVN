@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ Quy hoạch Lưới điện Việt Nam (110kV / 220kV / 500kV)</title>
+  <link
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-icon">⚡</span>
+          <div>
+            <h1>Lưới điện Việt Nam</h1>
+            <p class="subtitle">110kV / 220kV / 500kV · Nguồn OpenInfraMap / OSM</p>
+          </div>
+        </div>
+        <button id="toggleSidebarBtn" class="icon-btn" title="Thu gọn bảng điều khiển">✕</button>
+      </div>
+
+      <div class="sidebar-body">
+        <!-- KPI Stats -->
+        <section class="stats-grid" id="statsGrid">
+          <div class="stat-card kv500">
+            <div class="stat-value" id="statSub500">—</div>
+            <div class="stat-label">TBA 500 kV</div>
+          </div>
+          <div class="stat-card kv220">
+            <div class="stat-value" id="statSub220">—</div>
+            <div class="stat-label">TBA 220 kV</div>
+          </div>
+          <div class="stat-card kv110">
+            <div class="stat-value" id="statSub110">—</div>
+            <div class="stat-label">TBA 110 kV</div>
+          </div>
+          <div class="stat-card kv500">
+            <div class="stat-value" id="statKm500">—</div>
+            <div class="stat-label">ĐZ 500 (km)</div>
+          </div>
+          <div class="stat-card kv220">
+            <div class="stat-value" id="statKm220">—</div>
+            <div class="stat-label">ĐZ 220 (km)</div>
+          </div>
+          <div class="stat-card kv110">
+            <div class="stat-value" id="statKm110">—</div>
+            <div class="stat-label">ĐZ 110 (km)</div>
+          </div>
+        </section>
+
+        <!-- Province Filter -->
+        <section class="panel-section">
+          <label class="section-title" for="provinceSearchInput">Tách theo Tỉnh / Thành phố</label>
+          <div class="btn-row">
+            <input
+              type="text"
+              id="provinceSearchInput"
+              class="text-input"
+              placeholder="Gõ tên tỉnh (VD: Nghệ An, Quảng Ninh...)"
+              autocomplete="off"
+            />
+            <button id="provinceSearchBtn" class="btn btn-primary" style="flex-shrink:0;">Tìm tỉnh</button>
+          </div>
+          <ul id="provinceSearchResults" class="search-results"></ul>
+          <select id="provinceSelect" class="select-input">
+            <option value="all">Toàn quốc (Việt Nam)</option>
+          </select>
+          <div class="inline-controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="isolateProvince" checked />
+              <span>Chỉ hiện lưới trong tỉnh đang chọn</span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="resetViewBtn" class="btn btn-secondary btn-sm">Toàn quốc</button>
+            <button id="exportProvinceBtn" class="btn btn-primary btn-sm" disabled>
+              Xuất GeoJSON tỉnh này
+            </button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button id="exportDxfBtn" class="btn btn-primary btn-sm">
+              Xuất AutoCAD (.dxf A3)
+            </button>
+            <button id="cropPdfBtn" class="btn btn-accent btn-sm" title="Khoanh 1 vùng bất kỳ trên bản đồ để xuất PDF A3 hoặc AutoCAD DXF A3">
+              ✂️ Cắt vùng (PDF/DXF)
+            </button>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button id="exportAllBtn" class="btn btn-secondary btn-sm" style="width:100%;">Xuất toàn bộ (.geojson)</button>
+          </div>
+        </section>
+
+        <!-- Coordinate Search -->
+        <section class="panel-section">
+          <label class="section-title" for="coordSearchInput">Tìm kiếm vị trí tọa độ</label>
+          <div class="btn-row">
+            <input
+              type="text"
+              id="coordSearchInput"
+              class="text-input"
+              placeholder="Nhập Lat, Lon (VD: 21.0285, 105.8542)"
+              autocomplete="off"
+            />
+            <button id="coordSearchBtn" class="btn btn-primary" style="flex-shrink:0;">Tìm</button>
+          </div>
+        </section>
+
+        <!-- Basemap -->
+        <section class="panel-section">
+          <div class="section-title">Bản đồ nền</div>
+          <div class="basemap-grid">
+            <button class="basemap-btn active" data-basemap="topo" title="Esri World Topo (sáng dịu, đầy đủ địa danh & sông núi)">Topo</button>
+            <button class="basemap-btn" data-basemap="positron" title="Nền sáng tối giản kèm tên địa danh">Sáng</button>
+            <button class="basemap-btn" data-basemap="dark" title="Nền tối tương phản cao kèm tên địa danh">Tối</button>
+            <button class="basemap-btn" data-basemap="osm" title="OpenStreetMap chuẩn">OSM</button>
+            <button class="basemap-btn" data-basemap="opentopo" title="OpenTopoMap (Địa hình + đường đồng mức)">Địa hình</button>
+            <button class="basemap-btn" data-basemap="osm_hot" title="Humanitarian OpenStreetMap (rõ nét)">OSM HOT</button>
+            <button class="basemap-btn" data-basemap="gray_clean" title="Nền xám trống (dễ in ấn)">Trống</button>
+            <button class="basemap-btn" data-basemap="satellite" title="Ảnh vệ tinh Esri">Vệ tinh</button>
+          </div>
+        </section>
+
+        <!-- Substation List in Selected Province -->
+        <section class="panel-section" id="provinceListSection">
+          <div class="section-title">
+            Danh sách TBA (<span id="listCount">0</span>)
+          </div>
+          <div id="substationList" class="substation-list"></div>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="dataUpdated">Đang tải dữ liệu...</span>
+      </div>
+    </aside>
+
+    <!-- Floating open sidebar button -->
+    <button id="openSidebarBtn" class="floating-open-btn hidden" title="Mở bảng điều khiển">
+      ☰ Bộ lọc
+    </button>
+
+    <!-- Map Container -->
+    <main id="map"></main>
+    <div id="cropBox" class="crop-box hidden"></div>
+    <div id="cadCmdBar" class="cad-cmd-bar" title="Gõ lệnh giống AutoCAD (L/PL, M, CO, E, U, C, DI, PDF, DXF, S, Z) rồi nhấn Enter hoặc Space">
+      <span class="cad-cmd-prompt">Command:</span>
+      <span id="cadCmdText" class="cad-cmd-text">Gõ lệnh CAD (L, M, CO, E, U, C, PDF...) + Space/Enter</span>
+    </div>
+    <div id="coordBar" class="coord-bar hidden">Di chuột lên bản đồ để xem tọa độ · Click để ghim & copy (Esc để thoát)</div>
+
+    <!-- Right-side floating stack: Planning Tools, Layers, Legend, each with hide/show button -->
+    <div class="right-panels">
+      <div class="right-card" id="planningPanel">
+        <div class="right-card-head">
+          <span>☰ Chỉnh sửa</span>
+          <button id="togglePlanningPanelBtn" class="panel-toggle-btn" title="Ẩn/hiện công cụ chỉnh sửa">Hiện</button>
+        </div>
+        <div id="planningPanelBody" class="btn-col hidden" style="margin-top:8px;min-width:255px;">
+          <button id="addPlannedSubBtn" class="btn btn-accent btn-sm">
+            + Thêm TBA / Nguồn (Click bản đồ)
+          </button>
+          <button id="connectTwoSubsBtn" class="btn btn-accent btn-sm">
+            🔗 Nối tuyến giữa 2 trạm / nguồn
+          </button>
+          <button id="drawLineBtn" class="btn btn-primary btn-sm">
+            + Vẽ tuyến ĐZ (Click các điểm)
+          </button>
+          <button id="dragEditBtn" class="btn btn-secondary btn-sm">
+            ✋ Kéo thả TBA / Nguồn / Đỉnh ĐZ
+          </button>
+          <button id="renameHintBtn" class="btn btn-secondary btn-sm">
+            ✏️ Đổi tên TBA / Nguồn (Click vào trạm)
+          </button>
+          <button id="undoEditBtn" class="btn btn-secondary btn-sm" disabled title="Hoàn tác thao tác chỉnh sửa gần nhất (Ctrl+Z)">
+            ↩️ Hoàn tác (Ctrl+Z)
+          </button>
+          <div class="btn-row">
+            <button id="copyFeatBtn" class="btn btn-secondary btn-sm" title="Copy phần tử đang chọn (Ctrl+C)">
+              📋 Copy (Ctrl+C)
+            </button>
+            <button id="pasteFeatBtn" class="btn btn-secondary btn-sm" disabled title="Dán phần tử đã copy tại vị trí chuột (Ctrl+V)">
+              📌 Dán (Ctrl+V)
+            </button>
+            <button id="deleteFeatBtn" class="btn btn-secondary btn-sm" style="color:#b91c1c;border-color:#fca5a5;" title="Xóa phần tử đang chọn (phím Delete)">
+              🗑️ Xóa (Del)
+            </button>
+          </div>
+          <div class="btn-row">
+            <button id="saveEditsBtn" class="btn btn-primary btn-sm" title="Lưu toàn bộ chỉnh sửa và đánh dấu vùng đã chỉnh sửa">
+              💾 Lưu chỉnh sửa
+            </button>
+            <button id="exportEditsBtn" class="btn btn-secondary btn-sm" title="Xuất file map_edits.json để chia sẻ hoặc đồng bộ lên web">
+              📤 Xuất file lưu
+            </button>
+          </div>
+          <div id="saveEditsStatus" class="hint-text hidden" style="color:#b45309;font-weight:600;"></div>
+          <div id="drawLineControls" class="btn-row hidden">
+            <button id="finishLineBtn" class="btn btn-accent btn-sm">Hoàn tất</button>
+            <button id="undoVertexBtn" class="btn btn-secondary btn-sm">Lùi điểm</button>
+            <button id="cancelLineBtn" class="btn btn-secondary btn-sm">Hủy</button>
+          </div>
+          <button id="coordAuditBtn" class="btn btn-secondary btn-sm">
+            🎯 Rà soát vị trí tọa độ
+          </button>
+          <div class="btn-row">
+            <label class="btn btn-secondary btn-sm file-btn">
+              Nhập DXF/CSV/KML
+              <input type="file" id="importGeojsonInput" accept=".geojson,.json,.kml,.dxf,.csv" hidden />
+            </label>
+            <button id="downloadCsvTplBtn" class="btn btn-secondary btn-sm" title="Tải file CSV mẫu để nhập hàng loạt từ Excel">Mẫu CSV</button>
+          </div>
+          <button id="removeImportedBtn" class="btn btn-secondary btn-sm" style="color:#b91c1c;border-color:#fca5a5;" title="Gỡ file GeoJSON/DXF/CSV/KML vừa nhập (hoặc toàn bộ lớp nhập)">
+            🗑️ Gỡ file đã nhập
+          </button>
+          <p id="planningHint" class="hint-text hidden">
+            Click vào vị trí bất kỳ trên bản đồ để đặt TBA quy hoạch mới. Nhấn Esc để hủy.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-right floating stack: Layers & Legend -->
+    <div class="bottom-right-panels">
+      <div class="right-card" id="layersPanel">
+        <div class="right-card-head">
+          <span>☰ Layers</span>
+          <button id="toggleLayersPanelBtn" class="panel-toggle-btn" title="Ẩn/hiện lớp hiển thị">Hiện</button>
+        </div>
+        <div id="layersPanelBody" class="filter-list compact-filters hidden">
+          <label class="filter-item">
+            <input type="checkbox" id="chk500" checked />
+            <span class="swatch swatch-500"></span>
+            <span>500 kV</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chk220" checked />
+            <span class="swatch swatch-220"></span>
+            <span>220 kV</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chk110" checked />
+            <span class="swatch swatch-110"></span>
+            <span>110 kV</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkSubstations" checked />
+            <span class="swatch swatch-dot"></span>
+            <span>Trạm biến áp (TBA)</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkLines" checked />
+            <span class="swatch swatch-line"></span>
+            <span>Đường dây</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkPlantSolar" checked />
+            <span class="swatch swatch-solar"></span>
+            <span>NMĐ Mặt trời</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkPlantHydro" checked />
+            <span class="swatch swatch-hydro"></span>
+            <span>NMĐ Thủy điện</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkPlantWind" checked />
+            <span class="swatch swatch-wind"></span>
+            <span>NMĐ Gió</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkPlantThermal" checked />
+            <span class="swatch swatch-thermal"></span>
+            <span>NMĐ Nhiệt điện</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkPlantBiomass" checked />
+            <span class="swatch swatch-biomass"></span>
+            <span>NMĐ ĐR, ĐSK</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkProvinces" checked />
+            <span class="swatch swatch-border"></span>
+            <span>Ranh giới tỉnh</span>
+          </label>
+          <label class="filter-item">
+            <input type="checkbox" id="chkPlanned" checked />
+            <span class="swatch swatch-planned"></span>
+            <span>Quy hoạch 2026–2030</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="map-legend" id="legendPanel">
+        <div class="right-card-head legend-head">
+          <span>☰ Ghi chú</span>
+          <button id="toggleLegendPanelBtn" class="panel-toggle-btn dark-toggle" title="Ẩn/hiện bảng ký hiệu">Hiện</button>
+        </div>
+        <div id="legendPanelBody" class="hidden">
+          <table class="legend-table">
+        <thead>
+          <tr>
+            <th>Hạng mục</th>
+            <th>Hiện trạng</th>
+            <th>2026-2030</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Đường dây 500kV</td>
+            <td><span class="lg-line lg-500"></span></td>
+            <td><span class="lg-line lg-500 lg-dash"></span></td>
+          </tr>
+          <tr>
+            <td>Đường dây 220kV</td>
+            <td><span class="lg-line lg-220"></span></td>
+            <td><span class="lg-line lg-220 lg-dash"></span></td>
+          </tr>
+          <tr>
+            <td>Đường dây 110kV</td>
+            <td><span class="lg-line lg-110"></span></td>
+            <td><span class="lg-line lg-110 lg-dash"></span></td>
+          </tr>
+          <tr>
+            <td>Trạm biến áp 500kV</td>
+            <td><span class="lg-circle c500"></span></td>
+            <td><span class="lg-circle c500 half"></span></td>
+          </tr>
+          <tr>
+            <td>Trạm biến áp 220kV</td>
+            <td><span class="lg-circle c220"></span></td>
+            <td><span class="lg-circle c220 half"></span></td>
+          </tr>
+          <tr>
+            <td>Trạm biến áp 110kV</td>
+            <td><span class="lg-circle c110"></span></td>
+            <td><span class="lg-circle c110 half"></span></td>
+          </tr>
+          <tr>
+            <td>NMĐ Mặt trời</td>
+            <td><span class="lg-sq solar"></span></td>
+            <td><span class="lg-sq solar-qh"></span></td>
+          </tr>
+          <tr>
+            <td>NMĐ Thủy điện</td>
+            <td><span class="lg-sq hydro"></span></td>
+            <td><span class="lg-sq hydro-qh"></span></td>
+          </tr>
+          <tr>
+            <td>NMĐ Gió</td>
+            <td><span class="lg-wind">✦</span></td>
+            <td><span class="lg-wind qh">✦</span></td>
+          </tr>
+          <tr>
+            <td>NMĐ Nhiệt điện</td>
+            <td><span class="lg-sq thermal"></span></td>
+            <td><span class="lg-sq thermal-qh"></span></td>
+          </tr>
+          <tr>
+            <td>NMĐ ĐR, ĐSK</td>
+            <td><span class="lg-sq biomass"></span></td>
+            <td><span class="lg-sq biomass-qh"></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size:10px;color:#cbd5e1;margin-top:4px;text-align:left;">*Màu nhà máy theo cấp điện áp (500/220/110kV)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-right Edit Notification Tab (web only, never exported to DXF) -->
+    <div class="edit-log-panel" id="editLogPanel">
+      <div class="right-card-head">
+        <span>🔔 Thông báo (<b id="editLogCount">0</b>)</span>
+        <button id="toggleEditLogBtn" class="panel-toggle-btn" title="Ẩn/hiện danh sách thông báo chỉnh sửa">Hiện</button>
+      </div>
+      <div id="editLogBody" class="hidden" style="margin-top:8px;">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+          <button type="button" id="clearEditLogBtn" class="btn btn-secondary btn-sm hidden" style="color:#b91c1c;border-color:#fca5a5;padding:3px 8px;font-size:11px;" title="Xóa toàn bộ thông báo (không xóa dữ liệu bản đồ)">🗑️ Xóa tất cả</button>
+        </div>
+        <div id="editLogList" class="edit-log-list">
+          <div class="edit-log-empty">Chưa có thông báo nào.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Full Edit History -->
+    <div id="editLogModal" class="modal hidden">
+      <div class="modal-card" style="max-width:520px;width:92%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+          <h3 style="margin:0;">🔔 Lịch sử thông báo chỉnh sửa</h3>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="clearEditLogModalBtn" class="btn btn-secondary btn-sm" style="color:#b91c1c;border-color:#fca5a5;">🗑️ Xóa tất cả</button>
+            <button type="button" id="closeEditLogModalBtn" class="btn btn-secondary btn-sm">Đóng</button>
+          </div>
+        </div>
+        <div id="editLogModalList" class="edit-log-list" style="max-height:65vh;"></div>
+      </div>
+    </div>
+
+    <!-- Modal Crop Region Export Choice (PDF or DXF) -->
+    <div id="cropChoiceModal" class="modal hidden">
+      <div class="modal-card" style="max-width:400px;width:90%;">
+        <h3 style="margin:0 0 8px 0;font-size:15px;">✂️ Xuất vùng vừa khoanh</h3>
+        <p id="cropBoundsInfo" style="font-size:12px;color:#475569;margin:0 0 12px 0;"></p>
+        <div class="btn-col" style="gap:8px;">
+          <button type="button" id="cropExportPdfBtn" class="btn btn-primary">📄 Xuất file PDF (Khổ A3 ngang)</button>
+          <button type="button" id="cropExportDxfBtn" class="btn btn-accent">📐 Xuất AutoCAD (.dxf A3 + ảnh nền)</button>
+          <button type="button" id="cropCancelBtn" class="btn btn-secondary">Hủy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Imported File Details (3 sheets: TBA / Nguồn / Đường dây) -->
+    <div id="importBatchModal" class="modal hidden">
+      <div class="modal-card" style="max-width:560px;width:94%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 id="importBatchTitle" style="margin:0;font-size:15px;">📥 Chi tiết file đã nhập</h3>
+          <button type="button" id="closeImportBatchBtn" class="btn btn-secondary btn-sm">Đóng</button>
+        </div>
+        <div class="btn-row" id="importSheetTabs" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-primary btn-sm" data-sheet="tba">TBA (<span id="sheetCountTba">0</span>)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-sheet="plant">Nguồn (<span id="sheetCountPlant">0</span>)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-sheet="line">Đường dây (<span id="sheetCountLine">0</span>)</button>
+        </div>
+        <div id="importBatchList" class="edit-log-list" style="max-height:60vh;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Add Substation / Power Plant (Planned or Existing) -->
+  <div id="plannedModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Thêm TBA / Nguồn điện</h3>
+      <form id="plannedForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="planStatus">Trạng thái</label>
+            <select id="planStatus" class="select-input">
+              <option value="planned" selected>1. Quy hoạch (2026–2030)</option>
+              <option value="existing">2. Hiện trạng (bổ sung)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="planPlantKv">Cấp ĐA (cho Nguồn)</label>
+            <select id="planPlantKv" class="select-input">
+              <option value="500">500 kV (Xanh lá)</option>
+              <option value="220">220 kV (Đỏ)</option>
+              <option value="110" selected>110 kV (Xanh dương)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="planKind">Loại hạng mục (TBA / Nguồn)</label>
+          <select id="planKind" class="select-input">
+            <optgroup label="Trạm biến áp (TBA)">
+              <option value="sub-500">Trạm biến áp 500 kV</option>
+              <option value="sub-220" selected>Trạm biến áp 220 kV</option>
+              <option value="sub-110">Trạm biến áp 110 kV</option>
+            </optgroup>
+            <optgroup label="Nguồn điện (Nhà máy điện)">
+              <option value="plant-solar">NMĐ Mặt trời</option>
+              <option value="plant-hydro">NMĐ Thủy điện</option>
+              <option value="plant-wind">NMĐ Gió</option>
+              <option value="plant-thermal">NMĐ Nhiệt điện</option>
+              <option value="plant-biomass">NMĐ ĐR, ĐSK</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="planName">Tên công trình *</label>
+          <input type="text" id="planName" class="text-input" required placeholder="VD: TBA 220kV Bắc Ninh / NMĐ Thủy điện..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="planStage">Giai đoạn</label>
+            <select id="planStage" class="select-input">
+              <option value="Quy hoạch 2026-2030">2026 - 2030</option>
+              <option value="Định hướng 2031-2050">2031 - 2050</option>
+              <option value="Đang thi công">Đang thi công</option>
+              <option value="Hiện trạng (bổ sung)">Hiện trạng</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="planCapacity">Công suất (MW/MVA)</label>
+            <input type="text" id="planCapacity" class="text-input" placeholder="VD: 2x250 MVA / 100 MW" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="planProvince">Tỉnh / Thành phố</label>
+          <input type="text" id="planProvince" class="text-input" placeholder="Tự động điền" />
+        </div>
+        <div class="form-group">
+          <label>Tọa độ</label>
+          <div id="planCoords" class="coords-preview"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelPlanBtn" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu công trình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Add Planned Transmission Line -->
+  <div id="plannedLineModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Lưu Tuyến đường dây Quy hoạch</h3>
+      <form id="plannedLineForm">
+        <div class="form-group">
+          <label for="lineName">Tên tuyến đường dây *</label>
+          <input type="text" id="lineName" class="text-input" required placeholder="VD: ĐZ 220kV Bắc Ninh - Phố Nối" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lineVoltage">Cấp điện áp</label>
+            <select id="lineVoltage" class="select-input">
+              <option value="500">500 kV (Xanh lá)</option>
+              <option value="220" selected>220 kV (Đỏ)</option>
+              <option value="110">110 kV (Xanh dương)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lineCircuits">Số mạch</label>
+            <select id="lineCircuits" class="select-input">
+              <option value="1">1 mạch</option>
+              <option value="2" selected>2 mạch</option>
+              <option value="4">4 mạch</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lineStage">Giai đoạn</label>
+            <select id="lineStage" class="select-input">
+              <option value="Quy hoạch 2026-2030">2026 - 2030</option>
+              <option value="Định hướng 2031-2050">2031 - 2050</option>
+              <option value="Đang thi công">Đang thi công</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Chiều dài ước tính</label>
+            <div id="lineLengthPreview" class="coords-preview">—</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelLineModalBtn" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu tuyến ĐZ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Connect 2 Substations / Plants -->
+  <div id="connectModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Nối tuyến đường dây giữa 2 trạm / nguồn</h3>
+      <form id="connectForm">
+        <div class="form-group">
+          <label for="connFrom">Trạm / Nguồn đầu *</label>
+          <input type="text" id="connFrom" list="connNodesList" class="text-input" required placeholder="Gõ để chọn trạm đầu..." autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="connTo">Trạm / Nguồn cuối *</label>
+          <input type="text" id="connTo" list="connNodesList" class="text-input" required placeholder="Gõ để chọn trạm cuối..." autocomplete="off" />
+        </div>
+        <datalist id="connNodesList"></datalist>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="connVoltage">Cấp điện áp</label>
+            <select id="connVoltage" class="select-input">
+              <option value="500">500 kV (Xanh lá)</option>
+              <option value="220" selected>220 kV (Đỏ)</option>
+              <option value="110">110 kV (Xanh dương)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="connCircuits">Số mạch</label>
+            <select id="connCircuits" class="select-input">
+              <option value="1">1 mạch</option>
+              <option value="2" selected>2 mạch</option>
+              <option value="4">4 mạch</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="connName">Tên tuyến (để trống sẽ tự đặt)</label>
+          <input type="text" id="connName" class="text-input" placeholder="VD: ĐZ 220kV A - B" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelConnectBtn" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Tạo tuyến nối</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

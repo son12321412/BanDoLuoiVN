@@ -1,0 +1,15 @@
+﻿{
+  "name": "bandoluoivn",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "MAP_EDITS",
+      "id": "f3a79503bb254c66b31a66b4b459282c"
+    }
+  ]
+}

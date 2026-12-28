@@ -1,0 +1,1359 @@
+{
+  "updated_at": "2026-12-18 16:09:13",
+  "source": "OpenStreetMap via Overpass API (OpenInfraMap upstream)",
+  "total_substations": 1007,
+  "substations_500kv": 56,
+  "substations_220kv": 221,
+  "substations_110kv": 730,
+  "total_plants": 1735,
+  "total_line_segments": 9522,
+  "km_500kv": 9602.1,
+  "km_220kv": 10632.7,
+  "km_110kv": 10317.2,
+  "provinces": [
+    {
+      "name": "An Giang",
+      "slug": "an_giang",
+      "bbox": [
+        104.77676,
+        10.20306,
+        105.57064,
+        10.96071
+      ],
+      "center": [
+        105.1737,
+        10.58188
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 4,
+      "total_substations": 5,
+      "km_500kv": 0,
+      "km_220kv": 141.0,
+      "km_110kv": 103.3
+    },
+    {
+      "name": "Bà Rịa–Vũng Tàu",
+      "slug": "ba_ria_vung_tau",
+      "bbox": [
+        107.00372,
+        10.32684,
+        107.54592,
+        10.7571
+      ],
+      "center": [
+        107.27482,
+        10.54197
+      ],
+      "count_500kv": 4,
+      "count_220kv": 9,
+      "count_110kv": 16,
+      "total_substations": 29,
+      "km_500kv": 19.1,
+      "km_220kv": 117.6,
+      "km_110kv": 131.9
+    },
+    {
+      "name": "Bình Dương",
+      "slug": "binh_duong",
+      "bbox": [
+        106.36292,
+        10.86327,
+        106.94947,
+        11.47507
+      ],
+      "center": [
+        106.65619,
+        11.16917
+      ],
+      "count_500kv": 2,
+      "count_220kv": 5,
+      "count_110kv": 32,
+      "total_substations": 39,
+      "km_500kv": 233.5,
+      "km_220kv": 127.1,
+      "km_110kv": 259.1
+    },
+    {
+      "name": "Bình Phước",
+      "slug": "binh_phuoc",
+      "bbox": [
+        106.41223,
+        11.29095,
+        107.43129,
+        12.29361
+      ],
+      "center": [
+        106.92176,
+        11.79228
+      ],
+      "count_500kv": 1,
+      "count_220kv": 4,
+      "count_110kv": 16,
+      "total_substations": 21,
+      "km_500kv": 287.7,
+      "km_220kv": 248.9,
+      "km_110kv": 384.9
+    },
+    {
+      "name": "Bình Thuận",
+      "slug": "binh_thuan",
+      "bbox": [
+        107.39831,
+        9.91696,
+        109.05459,
+        11.55236
+      ],
+      "center": [
+        108.22645,
+        10.73466
+      ],
+      "count_500kv": 2,
+      "count_220kv": 5,
+      "count_110kv": 28,
+      "total_substations": 35,
+      "km_500kv": 386.4,
+      "km_220kv": 319.7,
+      "km_110kv": 307.8
+    },
+    {
+      "name": "Bình Định",
+      "slug": "binh_dinh",
+      "bbox": [
+        108.65552,
+        13.53345,
+        109.30172,
+        14.71613
+      ],
+      "center": [
+        108.97862,
+        14.12479
+      ],
+      "count_500kv": 1,
+      "count_220kv": 4,
+      "count_110kv": 12,
+      "total_substations": 17,
+      "km_500kv": 0,
+      "km_220kv": 211.5,
+      "km_110kv": 270.1
+    },
+    {
+      "name": "Bạc Liêu",
+      "slug": "bac_lieu",
+      "bbox": [
+        105.23378,
+        9.05618,
+        105.86228,
+        9.63963
+      ],
+      "center": [
+        105.54803,
+        9.34791
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 4,
+      "total_substations": 5,
+      "km_500kv": 0,
+      "km_220kv": 177.9,
+      "km_110kv": 155.8
+    },
+    {
+      "name": "Bắc Giang",
+      "slug": "bac_giang",
+      "bbox": [
+        105.96892,
+        21.16576,
+        107.10181,
+        21.61796
+      ],
+      "center": [
+        106.53536,
+        21.39186
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 5,
+      "total_substations": 6,
+      "km_500kv": 21.1,
+      "km_220kv": 0,
+      "km_110kv": 66.7
+    },
+    {
+      "name": "Bắc Kạn",
+      "slug": "bac_kan",
+      "bbox": [
+        105.43983,
+        21.8093,
+        106.26511,
+        22.73084
+      ],
+      "center": [
+        105.85247,
+        22.27007
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 2,
+      "total_substations": 3,
+      "km_500kv": 0,
+      "km_220kv": 97.9,
+      "km_110kv": 71.6
+    },
+    {
+      "name": "Bắc Ninh",
+      "slug": "bac_ninh",
+      "bbox": [
+        105.95943,
+        20.97751,
+        106.3908,
+        21.28054
+      ],
+      "center": [
+        106.17512,
+        21.12902
+      ],
+      "count_500kv": 0,
+      "count_220kv": 4,
+      "count_110kv": 17,
+      "total_substations": 21,
+      "km_500kv": 107.8,
+      "km_220kv": 119.2,
+      "km_110kv": 173.5
+    },
+    {
+      "name": "Bến Tre",
+      "slug": "ben_tre",
+      "bbox": [
+        106.02998,
+        9.81633,
+        106.79312,
+        10.31968
+      ],
+      "center": [
+        106.41155,
+        10.068
+      ],
+      "count_500kv": 0,
+      "count_220kv": 0,
+      "count_110kv": 2,
+      "total_substations": 2,
+      "km_500kv": 6.6,
+      "km_220kv": 29.3,
+      "km_110kv": 19.7
+    },
+    {
+      "name": "Cao Bằng",
+      "slug": "cao_bang",
+      "bbox": [
+        105.26844,
+        22.33674,
+        106.83844,
+        23.11898
+      ],
+      "center": [
+        106.05344,
+        22.72786
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 2,
+      "total_substations": 4,
+      "km_500kv": 0,
+      "km_220kv": 18.3,
+      "km_110kv": 0
+    },
+    {
+      "name": "Cà Mau",
+      "slug": "ca_mau",
+      "bbox": [
+        104.70815,
+        8.44281,
+        105.44127,
+        9.58954
+      ],
+      "center": [
+        105.07471,
+        9.01618
+      ],
+      "count_500kv": 0,
+      "count_220kv": 3,
+      "count_110kv": 12,
+      "total_substations": 15,
+      "km_500kv": 0,
+      "km_220kv": 123.8,
+      "km_110kv": 218.3
+    },
+    {
+      "name": "Côn Đảo",
+      "slug": "con_dao",
+      "bbox": [
+        106.5344,
+        8.62936,
+        106.71606,
+        8.75279
+      ],
+      "center": [
+        106.62523,
+        8.69107
+      ],
+      "count_500kv": 0,
+      "count_220kv": 0,
+      "count_110kv": 0,
+      "total_substations": 0,
+      "km_500kv": 0,
+      "km_220kv": 0,
+      "km_110kv": 0
+    },
+    {
+      "name": "Cần Thơ",
+      "slug": "can_tho",
+      "bbox": [
+        105.2151,
+        9.89599,
+        105.9028,
+        10.34413
+      ],
+      "center": [
+        105.55895,
+        10.12006
+      ],
+      "count_500kv": 3,
+      "count_220kv": 1,
+      "count_110kv": 3,
+      "total_substations": 7,
+      "km_500kv": 83.5,
+      "km_220kv": 153.2,
+      "km_110kv": 64.8
+    },
+    {
+      "name": "Gia Lai",
+      "slug": "gia_lai",
+      "bbox": [
+        107.44319,
+        12.99627,
+        108.87815,
+        14.63089
+      ],
+      "center": [
+        108.16067,
+        13.81358
+      ],
+      "count_500kv": 4,
+      "count_220kv": 5,
+      "count_110kv": 15,
+      "total_substations": 24,
+      "km_500kv": 492.7,
+      "km_220kv": 522.0,
+      "km_110kv": 289.4
+    },
+    {
+      "name": "Ho Chi Minh",
+      "slug": "ho_chi_minh",
+      "bbox": [
+        106.40897,
+        10.33074,
+        107.03103,
+        11.13415
+      ],
+      "center": [
+        106.72,
+        10.73245
+      ],
+      "count_500kv": 3,
+      "count_220kv": 10,
+      "count_110kv": 42,
+      "total_substations": 55,
+      "km_500kv": 83.7,
+      "km_220kv": 186.3,
+      "km_110kv": 248.0
+    },
+    {
+      "name": "Hà Giang",
+      "slug": "ha_giang",
+      "bbox": [
+        104.35923,
+        22.16729,
+        105.57961,
+        23.39097
+      ],
+      "center": [
+        104.96942,
+        22.77913
+      ],
+      "count_500kv": 0,
+      "count_220kv": 0,
+      "count_110kv": 4,
+      "total_substations": 4,
+      "km_500kv": 0,
+      "km_220kv": 0,
+      "km_110kv": 43.6
+    },
+    {
+      "name": "Hà Nam",
+      "slug": "ha_nam",
+      "bbox": [
+        105.81433,
+        20.36579,
+        106.23194,
+        20.69727
+      ],
+      "center": [
+        106.02313,
+        20.53153
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 21,
+      "total_substations": 22,
+      "km_500kv": 0,
+      "km_220kv": 0,
+      "km_110kv": 163.0
+    },
+    {
+      "name": "Hà Nội",
+      "slug": "ha_noi",
+      "bbox": [
+        105.35952,
+        20.5461,
+        106.07343,
+        21.40476
+      ],
+      "center": [
+        105.71648,
+        20.97543
+      ],
+      "count_500kv": 4,
+      "count_220kv": 11,
+      "count_110kv": 48,
+      "total_substations": 63,
+      "km_500kv": 220.6,
+      "km_220kv": 290.6,
+      "km_110kv": 431.1
+    },
+    {
+      "name": "Hà Tĩnh",
+      "slug": "ha_tinh",
+      "bbox": [
+        105.12723,
+        17.91837,
+        106.50939,
+        18.76098
+      ],
+      "center": [
+        105.81831,
+        18.33967
+      ],
+      "count_500kv": 2,
+      "count_220kv": 1,
+      "count_110kv": 9,
+      "total_substations": 12,
+      "km_500kv": 532.5,
+      "km_220kv": 263.4,
+      "km_110kv": 213.8
+    },
+    {
+      "name": "Hòa Bình",
+      "slug": "hoa_binh",
+      "bbox": [
+        104.85153,
+        20.28736,
+        105.88508,
+        21.09116
+      ],
+      "center": [
+        105.3683,
+        20.68926
+      ],
+      "count_500kv": 2,
+      "count_220kv": 3,
+      "count_110kv": 6,
+      "total_substations": 11,
+      "km_500kv": 281.4,
+      "km_220kv": 277.8,
+      "km_110kv": 119.1
+    },
+    {
+      "name": "Hưng Yên",
+      "slug": "hung_yen",
+      "bbox": [
+        105.95883,
+        20.60874,
+        106.2948,
+        21.01812
+      ],
+      "center": [
+        106.12681,
+        20.81343
+      ],
+      "count_500kv": 1,
+      "count_220kv": 3,
+      "count_110kv": 13,
+      "total_substations": 17,
+      "km_500kv": 48.2,
+      "km_220kv": 77.5,
+      "km_110kv": 104.8
+    },
+    {
+      "name": "Hải Dương",
+      "slug": "hai_duong",
+      "bbox": [
+        106.18716,
+        20.69233,
+        106.73281,
+        21.27688
+      ],
+      "center": [
+        106.45999,
+        20.9846
+      ],
+      "count_500kv": 0,
+      "count_220kv": 7,
+      "count_110kv": 14,
+      "total_substations": 21,
+      "km_500kv": 75.4,
+      "km_220kv": 209.0,
+      "km_110kv": 248.3
+    },
+    {
+      "name": "Hải Phòng",
+      "slug": "hai_phong",
+      "bbox": [
+        106.42274,
+        20.11048,
+        107.87468,
+        21.07906
+      ],
+      "center": [
+        107.14871,
+        20.59477
+      ],
+      "count_500kv": 0,
+      "count_220kv": 5,
+      "count_110kv": 21,
+      "total_substations": 26,
+      "km_500kv": 0,
+      "km_220kv": 116.8,
+      "km_110kv": 181.1
+    },
+    {
+      "name": "Hậu Giang",
+      "slug": "hau_giang",
+      "bbox": [
+        105.34364,
+        9.61505,
+        105.87225,
+        9.94273
+      ],
+      "center": [
+        105.60795,
+        9.77889
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 3,
+      "total_substations": 4,
+      "km_500kv": 24.3,
+      "km_220kv": 92.1,
+      "km_110kv": 16.2
+    },
+    {
+      "name": "Khánh Hòa",
+      "slug": "khanh_hoa",
+      "bbox": [
+        108.68139,
+        9.56967,
+        114.44918,
+        12.8557
+      ],
+      "center": [
+        111.56528,
+        11.21269
+      ],
+      "count_500kv": 0,
+      "count_220kv": 4,
+      "count_110kv": 11,
+      "total_substations": 15,
+      "km_500kv": 109.6,
+      "km_220kv": 276.6,
+      "km_110kv": 61.8
+    },
+    {
+      "name": "Kiên Giang",
+      "slug": "kien_giang",
+      "bbox": [
+        103.83805,
+        9.42556,
+        105.54877,
+        10.54204
+      ],
+      "center": [
+        104.69341,
+        9.9838
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 14,
+      "total_substations": 16,
+      "km_500kv": 0,
+      "km_220kv": 196.8,
+      "km_110kv": 347.0
+    },
+    {
+      "name": "Kon Tum",
+      "slug": "kon_tum",
+      "bbox": [
+        107.32982,
+        13.94843,
+        108.6311,
+        15.41418
+      ],
+      "center": [
+        107.98046,
+        14.68131
+      ],
+      "count_500kv": 0,
+      "count_220kv": 4,
+      "count_110kv": 13,
+      "total_substations": 17,
+      "km_500kv": 439.6,
+      "km_220kv": 362.1,
+      "km_110kv": 192.1
+    },
+    {
+      "name": "Lai Châu",
+      "slug": "lai_chau",
+      "bbox": [
+        102.32175,
+        21.68613,
+        103.98128,
+        22.8156
+      ],
+      "center": [
+        103.15151,
+        22.25086
+      ],
+      "count_500kv": 1,
+      "count_220kv": 2,
+      "count_110kv": 18,
+      "total_substations": 21,
+      "km_500kv": 31.2,
+      "km_220kv": 104.8,
+      "km_110kv": 386.1
+    },
+    {
+      "name": "Long An",
+      "slug": "long_an",
+      "bbox": [
+        105.50801,
+        10.37667,
+        106.74596,
+        11.03633
+      ],
+      "center": [
+        106.12698,
+        10.7065
+      ],
+      "count_500kv": 1,
+      "count_220kv": 3,
+      "count_110kv": 8,
+      "total_substations": 12,
+      "km_500kv": 259.9,
+      "km_220kv": 130.0,
+      "km_110kv": 157.6
+    },
+    {
+      "name": "Lào Cai",
+      "slug": "lao_cai",
+      "bbox": [
+        103.53062,
+        21.85528,
+        104.63634,
+        22.84323
+      ],
+      "center": [
+        104.08348,
+        22.34925
+      ],
+      "count_500kv": 0,
+      "count_220kv": 3,
+      "count_110kv": 5,
+      "total_substations": 8,
+      "km_500kv": 0,
+      "km_220kv": 260.7,
+      "km_110kv": 42.6
+    },
+    {
+      "name": "Lâm Đồng",
+      "slug": "lam_dong",
+      "bbox": [
+        107.26111,
+        11.22721,
+        108.72908,
+        12.32113
+      ],
+      "center": [
+        107.99509,
+        11.77417
+      ],
+      "count_500kv": 1,
+      "count_220kv": 5,
+      "count_110kv": 14,
+      "total_substations": 20,
+      "km_500kv": 254.8,
+      "km_220kv": 209.2,
+      "km_110kv": 359.9
+    },
+    {
+      "name": "Lạng Sơn",
+      "slug": "lang_son",
+      "bbox": [
+        106.12216,
+        21.37252,
+        107.3914,
+        22.43124
+      ],
+      "center": [
+        106.75678,
+        21.90188
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 4,
+      "total_substations": 5,
+      "km_500kv": 0,
+      "km_220kv": 0,
+      "km_110kv": 100.9
+    },
+    {
+      "name": "Nam Định",
+      "slug": "nam_dinh",
+      "bbox": [
+        105.93209,
+        19.9584,
+        106.60622,
+        20.49374
+      ],
+      "center": [
+        106.26915,
+        20.22607
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 9,
+      "total_substations": 11,
+      "km_500kv": 68.2,
+      "km_220kv": 121.2,
+      "km_110kv": 140.5
+    },
+    {
+      "name": "Nghệ An",
+      "slug": "nghe_an",
+      "bbox": [
+        103.87921,
+        18.56289,
+        105.80846,
+        20.03679
+      ],
+      "center": [
+        104.84383,
+        19.29984
+      ],
+      "count_500kv": 0,
+      "count_220kv": 5,
+      "count_110kv": 13,
+      "total_substations": 18,
+      "km_500kv": 483.4,
+      "km_220kv": 379.1,
+      "km_110kv": 267.9
+    },
+    {
+      "name": "Ninh Bình",
+      "slug": "ninh_binh",
+      "bbox": [
+        105.54,
+        19.93003,
+        106.18036,
+        20.42691
+      ],
+      "center": [
+        105.86018,
+        20.17847
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 12,
+      "total_substations": 13,
+      "km_500kv": 18.2,
+      "km_220kv": 92.4,
+      "km_110kv": 130.9
+    },
+    {
+      "name": "Ninh Thuận",
+      "slug": "ninh_thuan",
+      "bbox": [
+        108.55666,
+        11.29579,
+        109.23654,
+        12.16081
+      ],
+      "center": [
+        108.8966,
+        11.7283
+      ],
+      "count_500kv": 1,
+      "count_220kv": 18,
+      "count_110kv": 29,
+      "total_substations": 48,
+      "km_500kv": 95.0,
+      "km_220kv": 204.3,
+      "km_110kv": 159.3
+    },
+    {
+      "name": "Phú Thọ",
+      "slug": "phu_tho",
+      "bbox": [
+        104.87268,
+        20.91722,
+        105.49989,
+        21.70802
+      ],
+      "center": [
+        105.18628,
+        21.31262
+      ],
+      "count_500kv": 1,
+      "count_220kv": 2,
+      "count_110kv": 10,
+      "total_substations": 13,
+      "km_500kv": 98.9,
+      "km_220kv": 241.8,
+      "km_110kv": 128.8
+    },
+    {
+      "name": "Phú Yên",
+      "slug": "phu_yen",
+      "bbox": [
+        108.67511,
+        12.7139,
+        109.45858,
+        13.69516
+      ],
+      "center": [
+        109.06685,
+        13.20453
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 13,
+      "total_substations": 15,
+      "km_500kv": 0,
+      "km_220kv": 169.7,
+      "km_110kv": 266.2
+    },
+    {
+      "name": "Quảng Bình",
+      "slug": "quang_binh",
+      "bbox": [
+        105.61927,
+        16.93436,
+        107.00146,
+        18.08951
+      ],
+      "center": [
+        106.31036,
+        17.51194
+      ],
+      "count_500kv": 1,
+      "count_220kv": 3,
+      "count_110kv": 6,
+      "total_substations": 10,
+      "km_500kv": 523.1,
+      "km_220kv": 151.2,
+      "km_110kv": 152.6
+    },
+    {
+      "name": "Quảng Nam",
+      "slug": "quang_nam",
+      "bbox": [
+        107.21752,
+        14.98317,
+        108.74669,
+        16.05839
+      ],
+      "center": [
+        107.9821,
+        15.52078
+      ],
+      "count_500kv": 1,
+      "count_220kv": 9,
+      "count_110kv": 14,
+      "total_substations": 24,
+      "km_500kv": 388.1,
+      "km_220kv": 396.1,
+      "km_110kv": 194.6
+    },
+    {
+      "name": "Quảng Ngãi",
+      "slug": "quang_ngai",
+      "bbox": [
+        108.31556,
+        14.56488,
+        109.14968,
+        15.42528
+      ],
+      "center": [
+        108.73262,
+        14.99508
+      ],
+      "count_500kv": 1,
+      "count_220kv": 3,
+      "count_110kv": 13,
+      "total_substations": 17,
+      "km_500kv": 152.5,
+      "km_220kv": 128.7,
+      "km_110kv": 238.5
+    },
+    {
+      "name": "Quảng Ninh",
+      "slug": "quang_ninh",
+      "bbox": [
+        106.56662,
+        20.82177,
+        108.07869,
+        21.65855
+      ],
+      "center": [
+        107.32265,
+        21.24016
+      ],
+      "count_500kv": 6,
+      "count_220kv": 4,
+      "count_110kv": 7,
+      "total_substations": 17,
+      "km_500kv": 214.6,
+      "km_220kv": 201.7,
+      "km_110kv": 230.2
+    },
+    {
+      "name": "Quảng Trị",
+      "slug": "quang_tri",
+      "bbox": [
+        106.51992,
+        16.3032,
+        107.38899,
+        17.16442
+      ],
+      "center": [
+        106.95445,
+        16.73381
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 9,
+      "total_substations": 10,
+      "km_500kv": 284.9,
+      "km_220kv": 185.5,
+      "km_110kv": 160.7
+    },
+    {
+      "name": "Sóc Trăng",
+      "slug": "soc_trang",
+      "bbox": [
+        105.54956,
+        9.26107,
+        106.29633,
+        9.94141
+      ],
+      "center": [
+        105.92294,
+        9.60124
+      ],
+      "count_500kv": 1,
+      "count_220kv": 1,
+      "count_110kv": 2,
+      "total_substations": 4,
+      "km_500kv": 35.5,
+      "km_220kv": 124.5,
+      "km_110kv": 47.8
+    },
+    {
+      "name": "Sơn La",
+      "slug": "son_la",
+      "bbox": [
+        103.21222,
+        20.56526,
+        105.07112,
+        22.01592
+      ],
+      "center": [
+        104.14167,
+        21.29059
+      ],
+      "count_500kv": 1,
+      "count_220kv": 4,
+      "count_110kv": 5,
+      "total_substations": 10,
+      "km_500kv": 444.4,
+      "km_220kv": 109.2,
+      "km_110kv": 31.6
+    },
+    {
+      "name": "Thanh Hóa",
+      "slug": "thanh_hoa",
+      "bbox": [
+        104.37869,
+        19.29073,
+        106.07557,
+        20.65524
+      ],
+      "center": [
+        105.22713,
+        19.97299
+      ],
+      "count_500kv": 1,
+      "count_220kv": 7,
+      "count_110kv": 14,
+      "total_substations": 22,
+      "km_500kv": 425.1,
+      "km_220kv": 210.0,
+      "km_110kv": 325.3
+    },
+    {
+      "name": "Thái Bình",
+      "slug": "thai_binh",
+      "bbox": [
+        106.1673,
+        20.29377,
+        106.63558,
+        20.72634
+      ],
+      "center": [
+        106.40144,
+        20.51006
+      ],
+      "count_500kv": 0,
+      "count_220kv": 4,
+      "count_110kv": 6,
+      "total_substations": 10,
+      "km_500kv": 0,
+      "km_220kv": 40.4,
+      "km_110kv": 84.2
+    },
+    {
+      "name": "Thái Nguyên",
+      "slug": "thai_nguyen",
+      "bbox": [
+        105.51131,
+        21.34953,
+        106.27838,
+        22.04533
+      ],
+      "center": [
+        105.89485,
+        21.69743
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 6,
+      "total_substations": 8,
+      "km_500kv": 0,
+      "km_220kv": 165.9,
+      "km_110kv": 44.7
+    },
+    {
+      "name": "Thừa Thiên Huế",
+      "slug": "thua_thien_hue",
+      "bbox": [
+        107.07423,
+        15.9964,
+        108.19554,
+        16.74203
+      ],
+      "center": [
+        107.63488,
+        16.36922
+      ],
+      "count_500kv": 0,
+      "count_220kv": 3,
+      "count_110kv": 3,
+      "total_substations": 6,
+      "km_500kv": 461.2,
+      "km_220kv": 203.6,
+      "km_110kv": 169.8
+    },
+    {
+      "name": "Tiền Giang",
+      "slug": "tien_giang",
+      "bbox": [
+        105.79958,
+        10.23667,
+        106.81393,
+        10.57245
+      ],
+      "center": [
+        106.30676,
+        10.40456
+      ],
+      "count_500kv": 1,
+      "count_220kv": 2,
+      "count_110kv": 5,
+      "total_substations": 8,
+      "km_500kv": 169.8,
+      "km_220kv": 143.9,
+      "km_110kv": 68.7
+    },
+    {
+      "name": "Trà Vinh",
+      "slug": "tra_vinh",
+      "bbox": [
+        105.92098,
+        9.54778,
+        106.59507,
+        10.08995
+      ],
+      "center": [
+        106.25803,
+        9.81886
+      ],
+      "count_500kv": 1,
+      "count_220kv": 2,
+      "count_110kv": 0,
+      "total_substations": 3,
+      "km_500kv": 71.7,
+      "km_220kv": 79.7,
+      "km_110kv": 0
+    },
+    {
+      "name": "Tuyên Quang",
+      "slug": "tuyen_quang",
+      "bbox": [
+        104.84887,
+        21.52066,
+        105.59641,
+        22.68636
+      ],
+      "center": [
+        105.22264,
+        22.10351
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 6,
+      "total_substations": 8,
+      "km_500kv": 0,
+      "km_220kv": 312.4,
+      "km_110kv": 183.4
+    },
+    {
+      "name": "Tây Ninh",
+      "slug": "tay_ninh",
+      "bbox": [
+        105.81166,
+        10.92869,
+        106.49143,
+        11.77861
+      ],
+      "center": [
+        106.15154,
+        11.35365
+      ],
+      "count_500kv": 0,
+      "count_220kv": 3,
+      "count_110kv": 11,
+      "total_substations": 14,
+      "km_500kv": 49.0,
+      "km_220kv": 131.4,
+      "km_110kv": 170.6
+    },
+    {
+      "name": "Vĩnh Long",
+      "slug": "vinh_long",
+      "bbox": [
+        105.68367,
+        9.93192,
+        106.25795,
+        10.32428
+      ],
+      "center": [
+        105.97081,
+        10.1281
+      ],
+      "count_500kv": 0,
+      "count_220kv": 1,
+      "count_110kv": 0,
+      "total_substations": 1,
+      "km_500kv": 68.6,
+      "km_220kv": 64.9,
+      "km_110kv": 0
+    },
+    {
+      "name": "Vĩnh Phúc",
+      "slug": "vinh_phuc",
+      "bbox": [
+        105.36632,
+        21.14281,
+        105.86242,
+        21.58508
+      ],
+      "center": [
+        105.61437,
+        21.36395
+      ],
+      "count_500kv": 1,
+      "count_220kv": 3,
+      "count_110kv": 9,
+      "total_substations": 13,
+      "km_500kv": 57.9,
+      "km_220kv": 83.4,
+      "km_110kv": 79.2
+    },
+    {
+      "name": "Yên Bái",
+      "slug": "yen_bai",
+      "bbox": [
+        103.89324,
+        21.31621,
+        105.13857,
+        22.27037
+      ],
+      "center": [
+        104.51591,
+        21.79329
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 7,
+      "total_substations": 9,
+      "km_500kv": 0,
+      "km_220kv": 84.4,
+      "km_110kv": 11.3
+    },
+    {
+      "name": "Điện Biên",
+      "slug": "dien_bien",
+      "bbox": [
+        102.14588,
+        20.89362,
+        103.60046,
+        22.54303
+      ],
+      "center": [
+        102.87317,
+        21.71833
+      ],
+      "count_500kv": 0,
+      "count_220kv": 0,
+      "count_110kv": 2,
+      "total_substations": 2,
+      "km_500kv": 103.5,
+      "km_220kv": 0,
+      "km_110kv": 42.4
+    },
+    {
+      "name": "Đà Nẵng",
+      "slug": "da_nang",
+      "bbox": [
+        107.8194,
+        15.76274,
+        112.79406,
+        16.90871
+      ],
+      "center": [
+        110.30673,
+        16.33573
+      ],
+      "count_500kv": 1,
+      "count_220kv": 3,
+      "count_110kv": 12,
+      "total_substations": 16,
+      "km_500kv": 158.2,
+      "km_220kv": 75.2,
+      "km_110kv": 72.7
+    },
+    {
+      "name": "Đắk Lắk",
+      "slug": "dak_lak",
+      "bbox": [
+        107.48185,
+        12.17001,
+        109.01625,
+        13.43175
+      ],
+      "center": [
+        108.24905,
+        12.80088
+      ],
+      "count_500kv": 2,
+      "count_220kv": 3,
+      "count_110kv": 14,
+      "total_substations": 19,
+      "km_500kv": 441.9,
+      "km_220kv": 231.9,
+      "km_110kv": 277.6
+    },
+    {
+      "name": "Đắk Nông",
+      "slug": "dak_nong",
+      "bbox": [
+        107.21072,
+        11.75432,
+        108.1334,
+        12.80341
+      ],
+      "center": [
+        107.67206,
+        12.27886
+      ],
+      "count_500kv": 1,
+      "count_220kv": 7,
+      "count_110kv": 14,
+      "total_substations": 22,
+      "km_500kv": 299.2,
+      "km_220kv": 312.0,
+      "km_110kv": 220.5
+    },
+    {
+      "name": "Đồng Nai",
+      "slug": "dong_nai",
+      "bbox": [
+        106.72865,
+        10.54463,
+        107.55129,
+        11.54757
+      ],
+      "center": [
+        107.13997,
+        11.0461
+      ],
+      "count_500kv": 3,
+      "count_220kv": 8,
+      "count_110kv": 36,
+      "total_substations": 47,
+      "km_500kv": 442.7,
+      "km_220kv": 453.9,
+      "km_110kv": 392.4
+    },
+    {
+      "name": "Đồng Tháp",
+      "slug": "dong_thap",
+      "bbox": [
+        105.18411,
+        10.1393,
+        105.92728,
+        10.97911
+      ],
+      "center": [
+        105.5557,
+        10.55921
+      ],
+      "count_500kv": 0,
+      "count_220kv": 2,
+      "count_110kv": 5,
+      "total_substations": 7,
+      "km_500kv": 46.9,
+      "km_220kv": 73.0,
+      "km_110kv": 91.0
+    }
+  ]
+}
